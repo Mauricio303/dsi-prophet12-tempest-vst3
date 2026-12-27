@@ -1,0 +1,5 @@
+build/
+build-linux/
+dist/
+*.zip
+.DS_Store

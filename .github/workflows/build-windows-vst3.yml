@@ -1,0 +1,55 @@
+name: Build Windows 10 VST3 (Ableton Live 11)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-win64-vst3:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (MSVC x64 Release)
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Prophet12GuyJ.vst3 and TempestAnalog.vst3
+        run: cmake --build build --config Release --target Prophet12GuyJ_VST3 TempestAnalog_VST3 --parallel
+
+      - name: Package VST3 Bundle for Windows 10 / Ableton Live 11
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Recurse -Force "build/Prophet12GuyJ_artefacts/Release/VST3/Prophet12GuyJ.vst3" "dist/Prophet12GuyJ.vst3"
+          Copy-Item -Recurse -Force "build/TempestAnalog_artefacts/Release/VST3/TempestAnalog.vst3" "dist/TempestAnalog.vst3"
+          Copy-Item -Force "LEEME_INSTALACION_ABLETON_11.txt" "dist/LEEME_INSTALACION_ABLETON_11.txt"
+          Compress-Archive -Path "dist/*" -DestinationPath "DSI-Prophet12-Tempest-VST3-Win64-Ableton11.zip" -Force
+          Get-ChildItem -Recurse dist
+
+      - name: Upload Windows VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DSI-Prophet12-Tempest-VST3-Win64
+          path: DSI-Prophet12-Tempest-VST3-Win64-Ableton11.zip
+
+      - name: Publish GitHub Release with Direct Download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "Prophet 12 Guy J + DSI Tempest VST3 (Windows 10 / Ableton Live 11)"
+          body: |
+            ## Plugins VST3 nativos 64-bit para Windows 10 y Ableton Live 11
+            - **Prophet12GuyJ.vst3** — Sintetizador híbrido de 12 voces con **los 112 presets estilo Guy J** (incluidos los kits completos de *In Oblivion*, *Secret Serv1ce* y *Placebo*).
+            - **TempestAnalog.vst3** — Caja de ritmos analógica/híbrida de 6 voces con interfaz 1:1, **8 beats**, Swing estilo Roger Linn, sincronización automática con el tempo de Ableton y disparo MIDI (`C1`–`D#2`).
+
+            ### Instalación rápida en Ableton Live 11 (Windows 10)
+            1. Descargá `DSI-Prophet12-Tempest-VST3-Win64-Ableton11.zip` abajo.
+            2. Descomprimilo y copiá las carpetas `Prophet12GuyJ.vst3` y `TempestAnalog.vst3` dentro de:
+               `C:\Program Files\Common Files\VST3\`
+            3. Abrí Ableton Live 11 → **Opciones → Preferencias → Plug-ins** → activá **Usar carpeta del sistema VST3** y hacé clic en **Re-escanear**.
+          files: DSI-Prophet12-Tempest-VST3-Win64-Ableton11.zip

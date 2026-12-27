@@ -1,0 +1,30 @@
+========================================================================
+  PROPHET 12 GUY J + DSI TEMPEST ANALOG — VST3 64-BIT PARA WINDOWS 10
+  Instalación rápida en Ableton Live 11
+========================================================================
+
+1. COPIAR LOS PLUGINS VST3
+   Copiá estas dos carpetas completas:
+     - Prophet12GuyJ.vst3
+     - TempestAnalog.vst3
+
+   Dentro de la carpeta oficial VST3 de Windows 10:
+     C:\Program Files\Common Files\VST3\
+
+2. ESCANEAR EN ABLETON LIVE 11
+   - Abrí Ableton Live 11
+   - Menú Opciones -> Preferencias -> Plug-ins
+   - Activá: "Usar carpeta de sistema de Plug-ins VST3"
+   - Hacé clic en "Re-escanear"
+
+3. DÓNDE ENCONTRARLOS EN ABLETON
+   En el navegador izquierdo -> Plug-ins -> VST3 -> DSI Tribute Suite:
+     * Prophet12GuyJ  (112 presets Guy J, 12 voces, automatizable y MIDI)
+     * TempestAnalog  (8 beats, 16 pads, Ableton BPM Sync y notas MIDI C1..D#2)
+
+TIP TEMPEST EN ABLETON:
+- Con el botón "ABLETON SYNC" encendido, la Tempest arranca y se sincroniza
+  automáticamente al Play y al BPM de tu proyecto de Ableton.
+- También podés disparar los 16 pads desde un clip MIDI en Ableton usando
+  las notas C1 (MIDI 36) hasta D#2 (MIDI 51).
+========================================================================
